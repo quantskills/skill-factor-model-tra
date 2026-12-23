@@ -5,12 +5,19 @@ on: [push, pull_request]
 jobs:
   validate:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: skill-factor-model-tra
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: skill-factor-model-tra
+          persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: quantskills/registry
           path: registry
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -20,9 +27,9 @@ jobs:
       - name: Install package and registry validation dependencies
         run: |
           python -m pip install -e . pytest
-          python -m pip install -r registry/requirements-dev.txt
+          python -m pip install -r ../registry/requirements-dev.txt
       - name: Validate QuantSkills registry contract
-        run: python registry/scripts/validate_skill.py . --contract-mode enforce
+        run: python ../registry/scripts/validate_skill.py . --contract-mode enforce
       - name: Validate qsh form
         run: node scripts/validate-qsh-form.mjs SKILL.md
       - name: Run synthetic smoke test

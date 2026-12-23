@@ -78,3 +78,5 @@ See the [output contract](references/output_contract.md) for the full artifact d
 ## License
 
 Licensed under [GPL-3.0-only](LICENSE).
+
+[abgyjaguo](https://github.com/abgyjaguo) maintains the QuantSkills release. See [SKILL.md](SKILL.md) for the original maintainer and model details.
